@@ -26,5 +26,44 @@ public class Hello {
         char sex = 'm';
         System.out.println("My sex is: " + sex);
 
+        // excape sequence
+        String message;
+        message = "This is an \"important\" message.";
+        System.out.println(message);
+        System.out.println("what is happening?\n whats up");
+        /*
+         * \t - tab
+         * \n - new line
+         * \r - carriage return
+         * \b - backspace
+         * \f - form feed
+         * \' - single quote
+         * \" - double quote
+         */
+
+        // Single line comment
+        /*
+        * Multi line comment
+        */
+
+        /*
+            * comparation operators in java
+            * == - equal to
+            * != - not equal to
+            * > - greater than
+            * < - less than
+            * >= - greater than or equal to
+            * <= - less than or equal to
+         */
+
+        /* 
+            increment and decrement operators
+            * ++ - increment operator
+            * -- - decrement operator
+            * 
+            * difference between pre and post increment/decrement operators
+            * pre increment/decrement operators - first increment/decrement then use the value
+            * post increment/decrement operators - first use the value then increment/decrement
+         */
     }
 }
