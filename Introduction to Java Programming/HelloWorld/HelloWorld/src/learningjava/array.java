@@ -5,7 +5,14 @@ public class array {
         int marks[];
         marks = new int[6];
 
-        String[] girlfriends = new String[5];
+        String[] friends = new String[5];
+        friends[0] = "Ali";
+        friends[1] = "Ahmed";
+        friends[2] = "Usman";
+        friends[3] = "Omar";
+        friends[4] = "Yasser";
+        
+
         marks[0] = 100;
         marks[1] = 90;
         marks[2] = 80;
