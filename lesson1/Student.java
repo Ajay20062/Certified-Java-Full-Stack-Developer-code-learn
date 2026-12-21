@@ -5,7 +5,7 @@ public class Student extends Person{
 
     public Student(String name,char gender,String course){
         super(name,gender);
-        this.course=course;
+        this.course = course;
     }
     
     @Override

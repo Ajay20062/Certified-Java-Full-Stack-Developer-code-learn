@@ -10,6 +10,6 @@ public class Test {
 
         p = new Employee("Dennis", 'm', "Programmer");
         p.print();
-
+// object referance of super class calling a methord present in superclass and also overwritten in subclass
     }
 }
