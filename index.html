@@ -1,101 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A practical learning portal for Java and full-stack development.">
+  <title>Java Full Stack Learning Portal</title>
+  <style>
+    :root {
+      --ivory: #F5F1E8;
+      --ink: #14213D;
+      --coral: #FF6B4A;
+      --jade: #1E7A64;
+      --pale-blue: #DCE8F1;
+      --white: #FFFDF7;
+      --muted: #687188;
+      --line: rgba(20, 33, 61, 0.16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow: 0 18px 45px rgba(20, 33, 61, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(20,33,61,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,33,61,.035) 1px, transparent 1px),
+        var(--ivory);
+      background-size: 32px 32px;
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 4px;
+    }
+    .skip-link:focus { top: 16px; }
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 241, 232, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 20px;
+      background: var(--coral);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .nav-links a:not(.source-link)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 2px;
+      background: var(--coral);
+      transition: right .2s ease;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .source-link {
+      padding: 8px 12px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+    }
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding-block: 72px 84px;
+    }
+    .hero-copy { grid-column: 1 / span 7; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 20px;
+      color: var(--jade);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--coral);
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(58px, 7vw, 92px);
+      line-height: .96;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    h1 em {
+      color: var(--coral);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero-lede {
+      max-width: 590px;
+      margin: 28px 0 32px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 850;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+    .button-primary { background: var(--ink); color: var(--white); }
+    .button-secondary { background: var(--white); }
+    .arrow { color: var(--coral); font-size: 18px; }
+
+    .terminal-wrap {
+      grid-column: 8 / -1;
+      position: relative;
+      min-width: 0;
+    }
+    .terminal-wrap::before {
+      content: "01";
+      position: absolute;
+      right: -18px;
+      top: -45px;
+      color: rgba(20,33,61,.09);
+      font-family: var(--serif);
+      font-size: 150px;
+      line-height: 1;
+      z-index: -1;
+    }
+    .terminal {
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      background: var(--ink);
+      color: #EAF2F8;
+      box-shadow: 14px 14px 0 var(--pale-blue), var(--shadow);
+      transform: rotate(1deg);
+    }
+    .terminal-head {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: #1A2A4D;
+    }
+    .terminal-dots { display: flex; gap: 7px; }
+    .terminal-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .terminal-dots span:nth-child(2) { background: #F2C14E; }
+    .terminal-dots span:nth-child(3) { background: #69C39A; }
+    .terminal-title { color: #AFC0D3; font: 700 11px var(--sans); letter-spacing: .08em; }
+    .copy-button {
+      border: 0;
+      background: transparent;
+      color: #C9D7E5;
+      font: 800 11px var(--sans);
+      cursor: pointer;
+    }
+    pre {
+      margin: 0;
+      padding: 30px 24px 34px;
+      overflow-x: auto;
+      font: 700 14px/1.75 "Courier New", monospace;
+      tab-size: 2;
+    }
+    .code-keyword { color: #FF947A; }
+    .code-class { color: #79C5A8; }
+    .code-string { color: #F4D58D; }
+    .terminal-output {
+      margin: 0 24px 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: #9EB3C8;
+      font: 700 12px "Courier New", monospace;
+    }
+    .terminal-output strong { color: #69C39A; }
+
+    .section { padding-block: 86px; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      grid-column: 1 / span 2;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-heading h2 {
+      grid-column: 3 / -1;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -.035em;
+    }
+
+    .curriculum-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .path {
+      grid-column: 1 / span 8;
+      border-top: 1.5px solid var(--ink);
+    }
+    .stage {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      min-height: 104px;
+      border-bottom: 1px solid var(--line);
+    }
+    .stage-number {
+      color: var(--coral);
+      font-family: var(--serif);
+      font-size: 26px;
+      font-style: italic;
+    }
+    .stage h3 {
+      margin: 0 0 3px;
+      font-family: var(--serif);
+      font-size: 24px;
+    }
+    .stage p { margin: 0; color: var(--muted); font-size: 13px; }
+    .stage-status {
+      min-width: 82px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .status-active { color: var(--jade); }
+    .status-next { color: var(--muted); }
+
+    .current-card {
+      grid-column: 9 / -1;
+      align-self: stretch;
+      min-height: 416px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 34px;
+      border: 1.5px solid var(--ink);
+      background: var(--pale-blue);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .current-card .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--jade);
+      box-shadow: 0 0 0 5px rgba(30,122,100,.12);
+    }
+    .current-card h3 {
+      margin: 22px 0 8px;
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1.08;
+    }
+    .current-card p { margin: 0; color: #4F5B70; font-size: 14px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: var(--white);
+    }
+    .progress-track span {
+      display: block;
+      width: 68%;
+      height: 100%;
+      background: var(--jade);
+    }
+
+    .practice-section {
+      border-top: 1px solid var(--line);
+      background: rgba(255, 253, 247, 0.58);
+    }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .practice-card {
+      position: relative;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .practice-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--ink);
+      box-shadow: 7px 7px 0 var(--pale-blue);
+    }
+    .practice-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--ivory);
+      font-family: var(--serif);
+      font-weight: 700;
+    }
+    .practice-card:nth-child(2) .practice-icon { background: #F8DCD4; }
+    .practice-card:nth-child(3) .practice-icon { background: #CFE6DC; }
+    .practice-card h3 {
+      margin: 28px 0 5px;
+      font-family: var(--serif);
+      font-size: 27px;
+    }
+    .practice-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .card-link span { color: var(--coral); font-size: 20px; }
+
+    footer {
+      border-top: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+    }
+    .footer-inner {
+      min-height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-title {
+      font-family: var(--serif);
+      font-size: 24px;
+    }
+    .footer-title span { color: var(--coral); }
+    .footer-note {
+      color: #BBC7D5;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 920px) {
+      .hero { min-height: auto; padding-block: 58px 72px; }
+      .hero-copy { grid-column: 1 / span 7; }
+      .terminal-wrap { grid-column: 8 / -1; }
+      .stage { grid-template-columns: 58px 1fr auto; }
+      .current-card { padding: 26px; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 32px, 1180px); }
+      .nav { min-height: 68px; }
+      .menu-button { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 76px;
+        display: none;
+        align-items: stretch;
+        padding: 10px;
+        border: 1px solid var(--ink);
+        background: var(--white);
+        box-shadow: 6px 6px 0 var(--pale-blue);
+      }
+      .nav-links.open { display: grid; }
+      .nav-links a { display: block; padding: 10px 12px; }
+      .source-link { text-align: center; }
+      .hero { display: block; padding-block: 48px 64px; }
+      h1 { font-size: clamp(48px, 15vw, 70px); }
+      .hero-lede { font-size: 16px; }
+      .terminal-wrap { margin: 62px 10px 0 0; }
+      .terminal-wrap::before { right: 0; }
+      .terminal { transform: none; box-shadow: 8px 8px 0 var(--pale-blue); }
+      pre { padding-inline: 18px; font-size: 12px; }
+      .section { padding-block: 64px; }
+      .section-heading { display: block; }
+      .section-kicker { display: block; margin-bottom: 14px; }
+      .section-heading h2 { font-size: 42px; }
+      .curriculum-layout { display: block; }
+      .stage { grid-template-columns: 48px 1fr; min-height: 116px; }
+      .stage-status { grid-column: 2; text-align: left; margin-bottom: 16px; }
+      .current-card { min-height: 330px; margin-top: 28px; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .practice-card { min-height: 220px; }
+      .footer-inner { min-height: 130px; align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <p>
-        <a href="main.html">
-            click here to go to main.html
-        </a>
-    </p>
-    <br><br>
-    <p>
-        <a href="forms.html">
-            click here to go to forms.html
-        </a>
-    </p>
-    <br><br>
-    <p>
-        <a href="/ht_css/max.html">
-            click here to go to max.html
-        </a>
-    </p>
-    <br><br>
-    <h1>Friends (2001) Tamil Full Movie HD | 4K </h1>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/Cnqqp1pQ5mQ?si=inCqdRJPvPYiAji0"
-        title="YouTube video player" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <br><br>
-    Hello World!
-    <br>
-    <h1>F.R.I.E.N.D.S</h1>
-    <h2>F.R.I.E.N.D.S</h2>
-    <h3>F.R.I.E.N.D.S</h3>
-    <h4>F.R.I.E.N.D.S</h4>
-    <h5>F.R.I.E.N.D.S</h5>
-    <h6>F.R.I.E.N.D.S</h6>
-    <br>
-    <hr>
-    <br>
-    <p>
-        <b>Friends</b> is a <i>Indian</i> tamil movie.
-        <br>
-        It revolve around three friend living in <u>Chennai</u>.
-    </p>
-    <!----
-        <p>The actors are vijay,Suriya.</p>
-        -->
-    <p>
-        <a href="https://en.wikipedia.org/wiki/Friends_(2001_film)">
-            for more info, click out this wikilink
-        </a>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Java learning home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>Java Learning</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a class="source-link" href="https://github.com/Ajay20062/Certified-Java-Full-Stack-Developer-code-learn" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    </p>
-    <br>
-    
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Java Full Stack Development</p>
+        <h1 id="hero-title">Learn the stack. <em>Build</em> with confidence.</h1>
+        <p class="hero-lede">A focused, hands-on path through Java, web essentials, and practical full-stack concepts—organized as one growing collection of exercises.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#curriculum">Start with Java <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#practice">View exercises</a>
+        </div>
+      </div>
 
-    <table border="4">
-        <tr>
-            <th>Serial No</th>
-            <th>Movie Name</th>
-            <th>Hero</th>
-            <th>Heroine</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>Friends</td>
-            <td>Vijay</td>
-            <td>Simran</td>
-    </table>
+      <div class="terminal-wrap" aria-label="Java code example">
+        <div class="terminal">
+          <div class="terminal-head">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title">HelloWorld.java</span>
+            <button class="copy-button" type="button" aria-label="Copy Java example">COPY</button>
+          </div>
+          <pre><code id="java-code"><span class="code-keyword">public class</span> <span class="code-class">HelloWorld</span> {
+  <span class="code-keyword">public static void</span> main(String[] args) {
+    System.out.println(<span class="code-string">"Hello, World!"</span>);
+  }
+}</code></pre>
+          <p class="terminal-output"><strong>$</strong> java HelloWorld<br>&nbsp;&nbsp;Hello, World! <span aria-hidden="true">_</span></p>
+        </div>
+      </div>
+    </section>
 
-    <p>All 10 seasons now at <strike> $100 </strike> $10. </p>
+    <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-kicker">The learning path</span>
+          <h2 id="curriculum-title">From first principles to full-stack practice.</h2>
+        </div>
 
-    <p>
-        x<sub>1</sub>
-    </p>
+        <div class="curriculum-layout">
+          <div class="path" aria-label="Four stage learning path">
+            <article class="stage">
+              <span class="stage-number">01</span>
+              <div><h3>Java Foundations</h3><p>Syntax, variables, methods, arrays, control flow</p></div>
+              <span class="stage-status status-active">Active</span>
+            </article>
+            <article class="stage">
+              <span class="stage-number">02</span>
+              <div><h3>Object-Oriented Java</h3><p>Classes, inheritance, abstraction, interfaces</p></div>
+              <span class="stage-status status-next">Next</span>
+            </article>
+            <article class="stage">
+              <span class="stage-number">03</span>
+              <div><h3>Web Essentials</h3><p>HTML structure, forms, styling, layout</p></div>
+              <span class="stage-status status-next">Next</span>
+            </article>
+            <article class="stage">
+              <span class="stage-number">04</span>
+              <div><h3>Full-Stack Practice</h3><p>Connect the layers through practical projects</p></div>
+              <span class="stage-status status-next">Next</span>
+            </article>
+          </div>
 
-    <p>
-        x<sup>1</sup>
-    </p>
+          <aside class="current-card" aria-label="Current learning status">
+            <div>
+              <span class="label"><span class="pulse" aria-hidden="true"></span> Currently in</span>
+              <h3>Java Fundamentals</h3>
+              <p>Writing small programs, understanding methods, and practicing core language patterns.</p>
+            </div>
+            <div>
+              <div class="progress-meta"><span>Curriculum progress</span><span>68%</span></div>
+              <div class="progress-track" role="progressbar" aria-label="Curriculum progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span></span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-    <p>
-    <pre>leaving blank spaces                             intentionly.</pre>
-    </p>
+    <section class="section practice-section" id="practice" aria-labelledby="practice-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-kicker">Open practice</span>
+          <h2 id="practice-title">Recent exercises &amp; pages.</h2>
+        </div>
 
-    <hr>
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOJ4IZbkwwyJD4dq7MObC7x1gpYN0xVkTOV_X9T9ZCMQ&s=10"
-        alt="Parrot natural environment" style="width: 300px; height: 200px;" />
-    <br><br>
-    <iframe src="main.html" width="700" height="500"></iframe>
+        <div class="practice-grid">
+          <a class="practice-card" href="main.html">
+            <span class="practice-icon" aria-hidden="true">H</span>
+            <div>
+              <h3>HTML Basics</h3>
+              <p>Headings, tables, lists, text elements, and page structure.</p>
+            </div>
+            <span class="card-link">Open exercise <span aria-hidden="true">→</span></span>
+          </a>
 
+          <a class="practice-card" href="forms.html">
+            <span class="practice-icon" aria-hidden="true">F</span>
+            <div>
+              <h3>Forms &amp; Inputs</h3>
+              <p>Labels, controls, layout patterns, and accessible entry fields.</p>
+            </div>
+            <span class="card-link">Open exercise <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="practice-card" href="ht_css/max.html">
+            <span class="practice-icon" aria-hidden="true">C</span>
+            <div>
+              <h3>CSS Practice</h3>
+              <p>Selectors, visual rules, and practical stylesheet experiments.</p>
+            </div>
+            <span class="card-link">Open exercise <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner shell">
+      <div class="footer-title">Certified Java Full Stack <span>Developer</span></div>
+      <div class="footer-note">Built for learning · Keep building</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuButton.querySelector("span").textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.querySelector("span").textContent = "☰";
+      }
+    });
+
+    document.querySelector(".copy-button").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const code = 'public class HelloWorld {\\n  public static void main(String[] args) {\\n    System.out.println("Hello, World!");\\n  }\\n}';
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "COPIED";
+        window.setTimeout(() => { button.textContent = "COPY"; }, 1600);
+      } catch {
+        button.textContent = "COPY";
+      }
+    });
+  </script>
 </body>
-
 </html>
