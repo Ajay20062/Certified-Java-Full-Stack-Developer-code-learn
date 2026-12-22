@@ -1,4 +1,4 @@
-package abstraction;
+package com.example.abstraction;
 
 abstract class Student {
     abstract int getRank();
@@ -10,27 +10,30 @@ class Raju extends Student{
     public Raju(int rank1){
         Rank = rank1;
     }
-
+    @Override
     int getRank(){
         return Rank;
     }
 }
 
 class Pranita extends Student{
-    private int Rank;
+
+    private final int Rank;
     public Pranita(int rank2){
         Rank = rank2;
     }
+    @Override
     int getRank(){
         return Rank;
     }
 }
 
 class Punith extends Student{
-    private int Rank;
+    private final int Rank;
     public Punith(int rank3){
         Rank = rank3;
     }
+    @Override
     int getRank(){
         return Rank;
     }

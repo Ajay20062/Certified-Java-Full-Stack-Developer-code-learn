@@ -1,4 +1,4 @@
-package abstraction;
+package com.example.abstraction;
 
 public class Employee extends Person{
 

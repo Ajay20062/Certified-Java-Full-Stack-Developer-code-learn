@@ -1,4 +1,4 @@
-package abstraction;
+package com.example.abstraction;
 
 public abstract class Person {
 

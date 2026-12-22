@@ -1,4 +1,4 @@
-package abstraction;
+package com.example.abstraction;
 
 abstract class Loan{
     abstract int Interest();

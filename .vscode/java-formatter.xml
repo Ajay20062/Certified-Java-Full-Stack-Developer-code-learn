@@ -380,3 +380,4 @@
         <setting id="org.eclipse.jdt.core.formatter.insert_space_before_opening_paren_in_switch" value="insert"/>
     </profile>
 </profiles>
+
