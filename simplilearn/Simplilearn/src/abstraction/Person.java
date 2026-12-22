@@ -12,6 +12,9 @@ public abstract class Person {
 
     public abstract void work();
 
+    public void Office() {
+    }
+
     @Override
     public String toString() {
         return "Name = " + this.Name + " :: Gender=" + this.Gender;
